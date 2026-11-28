@@ -1,0 +1,33 @@
+{
+  "nom": "Documents administratifs",
+  "type_documents": "administratif",
+  "champs": [
+    {"nom": "type_document", "type": "texte", "essentiel": true,
+     "description": "Nature du document, en général le titre en majuscules (ex. ATTESTATION DE TRAVAIL, FACTURE PROFORMA, CONVOCATION)."},
+    {"nom": "numero_reference", "type": "texte", "essentiel": true,
+     "description": "Numéro ou référence du document, sans le mot N° (ex. AT/2026/0147)."},
+    {"nom": "date_document", "type": "date", "essentiel": true,
+     "description": "Date d'émission du document, telle qu'écrite (ex. 12 mars 2026). Pas la date de naissance, pas une date d'événement."},
+    {"nom": "nom_complet", "type": "texte", "essentiel": true,
+     "description": "Nom et prénom de la PERSONNE concernée (employé, résident, élève, client). Jamais le nom d'une société ou d'un organisme."},
+    {"nom": "date_naissance", "type": "date", "essentiel": false,
+     "description": "Date de naissance de la personne, telle qu'écrite. Chaîne vide si le document n'en a pas."},
+    {"nom": "organisme_emetteur", "type": "texte", "essentiel": true,
+     "description": "Société, mairie, école ou direction qui émet le document (souvent en en-tête)."},
+    {"nom": "ville", "type": "texte", "essentiel": false,
+     "description": "Ville où le document est établi."},
+    {"nom": "objet_ou_fonction", "type": "texte", "essentiel": false,
+     "description": "Fonction occupée, objet de la demande, classe ou prestation, en quelques mots recopiés du texte."}
+  ],
+  "exemple_texte": "ENTREPRISE LUMIÈRE DU SUD\nRépublique de Djibouti - Document fictif de test\nN° AS-2025-0031 Obock, le 03 avril 2025\nATTESTATION DE STAGE\nNous attestons que Monsieur Ali Said Guedi, né le 14/02/1999,\na effectué un stage de développeur web du 01 février au 30 mars 2025.\nLe responsable (signature et cachet)",
+  "exemple_json": {
+    "type_document": "ATTESTATION DE STAGE",
+    "numero_reference": "AS-2025-0031",
+    "date_document": "03 avril 2025",
+    "nom_complet": "Ali Said Guedi",
+    "date_naissance": "14/02/1999",
+    "organisme_emetteur": "ENTREPRISE LUMIÈRE DU SUD",
+    "ville": "Obock",
+    "objet_ou_fonction": "stage de développeur web"
+  }
+}

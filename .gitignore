@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.xlsx
+.env
+documents_reels/
+documents_test/
+test_factures/
+test_admin/

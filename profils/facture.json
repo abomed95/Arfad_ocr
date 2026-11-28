@@ -1,0 +1,48 @@
+{
+  "nom": "Factures (point de départ, à tester sur vos vrais documents)",
+  "type_documents": "commercial (facture)",
+  "champs": [
+    {"nom": "numero_facture", "type": "texte", "essentiel": true,
+     "description": "Numéro de la facture, sans le mot N° ou Facture (ex. FA-2026-0412)."},
+    {"nom": "date_facture", "type": "date", "essentiel": true,
+     "description": "Date d'émission de la facture, telle qu'écrite. Pas la date d'échéance."},
+    {"nom": "fournisseur", "type": "texte", "essentiel": true,
+     "description": "Société qui émet la facture (souvent en en-tête)."},
+    {"nom": "client", "type": "texte", "essentiel": false,
+     "description": "Société ou personne facturée. Chaîne vide s'il n'y a pas de client indiqué."},
+    {"nom": "montant_ht", "type": "nombre", "essentiel": false,
+     "contexte": ["hors taxe", "ht", "h.t.", "h.t"],
+     "description": "Montant total HORS TAXE, seulement s'il est écrit explicitement (ligne « Total hors taxe » ou « HT »). Si la facture n'affiche que le total à payer, laisse vide. Ne reprends jamais le total TTC ni le total d'une ligne d'article. Valeur telle qu'écrite (ex. 250 000)."},
+    {"nom": "montant_ttc", "type": "nombre", "essentiel": true,
+     "contexte": ["ttc", "t.t.c", "a payer", "toutes taxes"],
+     "description": "Montant total à payer toutes taxes comprises, tel qu'écrit (ex. 295 000). Pas le montant hors taxe."},
+    {"nom": "devise", "type": "texte", "essentiel": false,
+     "description": "Devise du montant (ex. FDJ, EUR, USD)."}
+  ],
+  "exemples": [
+    {
+      "texte": "SOCIÉTÉ HORIZON NÉGOCE\nFacture N° FA-2025-0118\nDjibouti, le 12 mai 2025\nClient : Entreprise Mer Rouge Services\nTotal hors taxe : 400 000 FDJ\nTVA 10 % : 40 000 FDJ\nTotal TTC à payer : 440 000 FDJ",
+      "json": {
+        "numero_facture": "FA-2025-0118",
+        "date_facture": "12 mai 2025",
+        "fournisseur": "SOCIÉTÉ HORIZON NÉGOCE",
+        "client": "Entreprise Mer Rouge Services",
+        "montant_ht": "400 000",
+        "montant_ttc": "440 000",
+        "devise": "FDJ"
+      }
+    },
+    {
+      "texte": "Pharmacie du Plateau\nBP 220 Djibouti - Tél : +253 21 30 10 10\nFACTURE\nFacture n° 2025/311\nDate : 02/06/2025\nSirop (flacon)   3   1 500   4 500\nGants (boîte)    2   2 750   5 500\nTotal à payer : 10 000 FDJ",
+      "json": {
+        "numero_facture": "2025/311",
+        "date_facture": "02/06/2025",
+        "fournisseur": "Pharmacie du Plateau",
+        "client": "",
+        "montant_ht": "",
+        "montant_ttc": "10 000",
+        "devise": "FDJ"
+      }
+    }
+  ]
+}
